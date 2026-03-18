@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>בממ"ד ביחד — פרוטוקול אזעקה למשפחה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;600;700;800&family=Noto+Serif+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:scroll;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+body{font-family:'Noto Sans Hebrew',sans-serif;direction:rtl;color:#2D3748;background:#F0F4F8;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(66,99,135,0.2);border-radius:4px}
+:root{
+  --navy:#1B3A5C;--navy-light:#2D5F8A;--sky:#4A90C4;--sky-soft:#A8CCE8;
+  --safe:#3A8F6B;--safe-soft:#B8DFC8;--warn:#D4915A;--warn-soft:#F0D4B8;
+  --calm:#6B7FA0;--calm-soft:#C8D4E4;--rose:#B85A6B;--rose-soft:#E8C0C8;
+  --purple:#7B68AE;--purple-soft:#C8BFD8;
+  --card:#FFFFFF;--text:#2D3748;--text-soft:#6B7FA0;
+  --serif:'Noto Serif Hebrew',serif;--sans:'Noto Sans Hebrew',sans-serif;
+  --radius:18px;--shadow:0 2px 16px rgba(27,58,92,0.06);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes squeeze{0%,100%{transform:scale(1)}50%{transform:scale(0.85) rotate(-2deg)}}
+@keyframes expand{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(74,144,196,0.3)}50%{box-shadow:0 0 0 20px rgba(74,144,196,0)}}
+@keyframes walk{0%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(0)}75%{transform:translateX(8px)}100%{transform:translateX(0)}}
+
+.app{max-width:640px;margin:0 auto;padding-bottom:20px;position:relative;z-index:1}
+
+/* ═══ HERO ═══ */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 50%,var(--sky) 100%);padding:40px 24px 32px;text-align:center;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;left:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.hero-icon{font-size:48px;margin-bottom:10px;display:inline-block;animation:pulse 3s ease-in-out infinite}
+.hero h1{font-family:var(--serif);font-size:30px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.4}
+.hero h1 span{color:var(--sky-soft)}
+.hero p{color:rgba(255,255,255,0.7);font-size:14px;font-weight:300;line-height:1.7;max-width:340px;margin:0 auto}
+
+/* ═══ NAV ═══ */
+.nav{display:flex;gap:7px;padding:16px 16px 0;justify-content:center;flex-wrap:wrap}
+.pill{border-radius:20px;padding:8px 14px;font-size:11px;font-weight:600;font-family:var(--sans);cursor:pointer;outline:none;white-space:nowrap;border:1px solid;transition:all 0.2s;-webkit-tap-highlight-color:transparent}
+.pill:active{transform:scale(0.95)}
+.pill-save{background:rgba(58,143,107,0.08);border-color:rgba(58,143,107,0.2);color:var(--safe)}
+.pill-share{background:rgba(74,144,196,0.08);border-color:rgba(74,144,196,0.2);color:var(--sky)}
+
+/* ═══ MAIN TABS ═══ */
+.main-tabs{display:flex;margin:20px 16px 0;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(27,58,92,0.06)}
+.m-tab{flex:1;padding:14px 6px;text-align:center;font-size:11px;font-weight:600;font-family:var(--sans);cursor:pointer;border:none;background:transparent;color:var(--text-soft);transition:all 0.3s;outline:none;-webkit-tap-highlight-color:transparent}
+.m-tab .m-icon{font-size:20px;display:block;margin-bottom:3px}
+.m-tab.active{color:#fff}
+.m-tab.active.tab-phases{background:var(--navy)}
+.m-tab.active.tab-pfa{background:var(--safe)}
+.m-tab.active.tab-eshndk{background:var(--purple)}
+
+/* ═══ PHASE BAR (inside phases tab) ═══ */
+.phase-bar{display:flex;margin:16px 16px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(27,58,92,0.1);background:rgba(27,58,92,0.02)}
+.ph-btn{flex:1;padding:12px 6px;text-align:center;font-size:12px;font-weight:600;font-family:var(--sans);cursor:pointer;border:none;background:transparent;color:var(--text-soft);transition:all 0.3s;outline:none}
+.ph-btn .ph-i{font-size:18px;display:block;margin-bottom:2px}
+.ph-btn.active.p-before{background:var(--warn);color:#fff}
+.ph-btn.active.p-during{background:var(--rose);color:#fff}
+.ph-btn.active.p-after{background:var(--safe);color:#fff}
+
+/* ═══ CONTENT AREA ═══ */
+.section{padding:0 16px;margin-top:20px}
+.sec-head{text-align:center;margin-bottom:16px}
+.sec-head h2{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.sec-head p{font-size:13px;color:var(--text-soft);line-height:1.6}
+.badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:8px}
+.badge-warn{background:var(--warn-soft);color:#8B5E3C}
+.badge-danger{background:var(--rose-soft);color:#8B3A4A}
+.badge-safe{background:var(--safe-soft);color:#2A6B4A}
+.badge-purple{background:var(--purple-soft);color:#5B4A8A}
+
+/* ═══ CARDS ═══ */
+.dim-card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:14px;border:1px solid rgba(27,58,92,0.06);box-shadow:var(--shadow);cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.dim-card:active{transform:scale(0.985)}
+.dim-card.open{border-color:rgba(27,58,92,0.12);box-shadow:0 4px 24px rgba(27,58,92,0.1)}
+.dim-card .accent{position:absolute;top:0;right:0;bottom:0;width:4px;opacity:0;transition:opacity 0.3s;border-radius:0 4px 4px 0}
+.dim-card.open .accent{opacity:1}
+.dim-top{display:flex;gap:14px;align-items:center}
+.dim-icon{font-size:28px;flex-shrink:0;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px}
+.dim-info{flex:1}
+.dim-name{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--navy);line-height:1.5}
+.dim-sub{font-size:12px;color:var(--text-soft);line-height:1.5;margin-top:2px}
+.dim-body{display:none;margin-top:16px;padding-top:16px;border-top:1px solid rgba(27,58,92,0.06);animation:fadeIn 0.3s}
+.dim-card.open .dim-body{display:block}
+.tip-list{list-style:none;padding:0}
+.tip-list li{padding:10px 0;font-size:13px;line-height:1.8;color:var(--text);display:flex;gap:10px;align-items:flex-start}
+.tip-list li:not(:last-child){border-bottom:1px dashed rgba(27,58,92,0.06)}
+.tip-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.dim-quote{margin-top:14px;padding:14px 16px;background:linear-gradient(135deg,rgba(27,58,92,0.04),rgba(27,58,92,0.01));border-radius:12px;border-right:3px solid var(--sky-soft);font-family:var(--serif);font-size:14px;color:var(--navy-light);line-height:1.8;font-style:italic}
+.warn-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(184,90,107,0.06);border:1px solid rgba(184,90,107,0.15);font-size:12px;color:var(--rose);line-height:1.7}
+.do-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(58,143,107,0.06);border:1px solid rgba(58,143,107,0.15);font-size:12px;color:var(--safe);line-height:1.7}
+
+/* ═══ עש"ן ד"ק INTERACTIVE ═══ */
+.eshndk-tool{margin:0 16px 20px;padding:28px 20px;background:linear-gradient(170deg,#2A1F3D 0%,#1A1230 100%);border-radius:24px;text-align:center;position:relative;overflow:hidden}
+.eshndk-tool::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(123,104,174,0.1) 0%,transparent 60%)}
+.eshndk-wrap{position:relative;z-index:1}
+.eshndk-title{font-family:var(--serif);font-size:20px;color:var(--purple-soft);margin-bottom:4px;font-weight:700}
+.eshndk-sub{color:rgba(200,191,216,0.5);font-size:12px;margin-bottom:20px;line-height:1.6}
+
+.eshndk-steps{display:flex;gap:6px;margin-bottom:20px;justify-content:center}
+.eshndk-step{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;border:2px solid rgba(200,191,216,0.15);
+  background:rgba(200,191,216,0.05);transition:all 0.5s;
+  cursor:pointer;
+}
+.eshndk-step.active{border-color:var(--purple);background:rgba(123,104,174,0.2);transform:scale(1.15)}
+.eshndk-step.done{border-color:var(--safe);background:rgba(58,143,107,0.15)}
+
+.eshndk-display{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:16px}
+.eshndk-anim{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:12px;transition:all 0.5s}
+.eshndk-label{font-family:var(--serif);font-size:20px;color:#fff;font-weight:600;margin-bottom:4px}
+.eshndk-desc{color:rgba(200,191,216,0.7);font-size:13px;line-height:1.7;max-width:300px;margin:0 auto}
+
+.eshndk-btn{background:linear-gradient(135deg,var(--purple),#5B4A8A);border:none;border-radius:13px;padding:12px 28px;color:#fff;font-size:14px;font-family:var(--sans);font-weight:600;cursor:pointer;outline:none;box-shadow:0 4px 18px rgba(123,104,174,0.3);margin-top:8px}
+.eshndk-btn:active{transform:scale(0.96)}
+.eshndk-counter{color:rgba(200,191,216,0.35);font-size:11px;margin-top:10px}
+
+/* ═══ PFA toggle ═══ */
+.pfa-toggle{display:flex;margin:16px 16px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(58,143,107,0.15);background:rgba(58,143,107,0.03)}
+.pfa-btn{flex:1;padding:12px 6px;text-align:center;font-size:13px;font-weight:600;font-family:var(--sans);cursor:pointer;border:none;background:transparent;color:var(--text-soft);transition:all 0.3s;outline:none}
+.pfa-btn .pfa-i{font-size:18px;display:block;margin-bottom:2px}
+.pfa-btn.active{background:var(--safe);color:#fff}
+
+/* ═══ EMERGENCY ═══ */
+.emergency-bar{margin:20px 16px;padding:16px 20px;background:linear-gradient(135deg,var(--rose),#9B3A4A);border-radius:16px;text-align:center;color:#fff}
+.emergency-bar h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.emergency-bar p{font-size:12px;opacity:0.85;line-height:1.6}
+.emergency-bar a{display:inline-block;margin:10px 4px 0;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:10px;padding:8px 16px;color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+
+/* ═══ FOOTER ═══ */
+.footer{padding:20px 16px 28px;text-align:center;border-top:1px solid rgba(27,58,92,0.06);margin-top:16px}
+.footer p{color:var(--text-soft);font-size:11px;line-height:1.8;opacity:0.55}
+.footer .cr{font-size:10px;margin-top:5px;opacity:0.35;color:var(--navy)}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 22px;border-radius:12px;font-size:13px;z-index:2000;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,0.2);font-family:var(--sans);direction:rtl}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:400px){.hero h1{font-size:25px}.m-tab,.ph-btn{font-size:10px}.dim-name{font-size:15px}.eshndk-step{width:46px;height:46px;font-size:20px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+
+<header class="hero">
+  <div class="hero-icon">🛡️</div>
+  <h1>בממ"ד <span>ביחד</span></h1>
+  <p>פרוטוקול אזעקה למשפחה — ממ"ד, סיוע נפשי ראשוני, וויסות עצמי</p>
+</header>
+
+<div class="nav">
+  <button class="pill pill-share" onclick="shareApp()">📲 שיתוף</button>
+  <button class="pill pill-save" onclick="saveToPhone()">💾 שמירה</button>
+</div>
+
+<!-- ═══ MAIN TABS ═══ -->
+<div class="main-tabs" id="mainTabs">
+  <button class="m-tab tab-phases active" data-tab="phases" onclick="setMainTab('phases',this)">
+    <span class="m-icon">🏠</span>לפני / בזמן / אחרי
+  </button>
+  <button class="m-tab tab-pfa" data-tab="pfa" onclick="setMainTab('pfa',this)">
+    <span class="m-icon">🤝</span>סיוע נפשי ראשוני
+  </button>
+  <button class="m-tab tab-eshndk" data-tab="eshndk" onclick="setMainTab('eshndk',this)">
+    <span class="m-icon">🫁</span>עש"ן ד"ק
+  </button>
+</div>
+
+<!-- ═══ PHASES SECTION ═══ -->
+<div id="phasesSection">
+  <div class="phase-bar" id="phaseBar">
+    <button class="ph-btn p-before active" data-phase="before" onclick="setPhase('before',this)"><span class="ph-i">⏰</span>לפני</button>
+    <button class="ph-btn p-during" data-phase="during" onclick="setPhase('during',this)"><span class="ph-i">🚨</span>בזמן</button>
+    <button class="ph-btn p-after" data-phase="after" onclick="setPhase('after',this)"><span class="ph-i">🌤️</span>אחרי</button>
+  </div>
+  <div class="section" id="phaseContent"></div>
+</div>
+
+<!-- ═══ PFA SECTION ═══ -->
+<div id="pfaSection" style="display:none">
+  <div class="pfa-toggle">
+    <button class="pfa-btn active" onclick="setPfa('adults',this)"><span class="pfa-i">🧑</span>מבוגרים</button>
+    <button class="pfa-btn" onclick="setPfa('kids',this)"><span class="pfa-i">🧒</span>ילדים</button>
+  </div>
+  <div class="section" id="pfaContent"></div>
+</div>
+
+<!-- ═══ ESHNDK SECTION ═══ -->
+<div id="eshndkSection" style="display:none">
+  <div class="eshndk-tool">
+    <div class="eshndk-wrap">
+      <div class="eshndk-title">פרוטוקול עש"ן ד"ק</div>
+      <div class="eshndk-sub">5 שלבים של ויסות עצמי — עצור, שרירים, נשימה, דיבור פנימי, קדימה</div>
+      <div class="eshndk-steps" id="eshSteps">
+        <div class="eshndk-step" data-idx="0" onclick="goStep(0)">✋</div>
+        <div class="eshndk-step" data-idx="1" onclick="goStep(1)">💪</div>
+        <div class="eshndk-step" data-idx="2" onclick="goStep(2)">🫁</div>
+        <div class="eshndk-step" data-idx="3" onclick="goStep(3)">💬</div>
+        <div class="eshndk-step" data-idx="4" onclick="goStep(4)">🚶</div>
+      </div>
+      <div class="eshndk-display" id="eshDisplay">
+        <div class="eshndk-anim" id="eshAnim" style="background:rgba(200,191,216,0.1);border:2px solid rgba(200,191,216,0.2)">▶️</div>
+        <div class="eshndk-label" id="eshLabel">לחצו להתחלה</div>
+        <div class="eshndk-desc" id="eshDesc">התרגול מנחה אתכם דרך 5 שלבים של ויסות עצמי</div>
+      </div>
+      <button class="eshndk-btn" id="eshBtn" onclick="startEshndk()">התחל תרגול ▶️</button>
+      <div class="eshndk-counter" id="eshCounter"></div>
+    </div>
+  </div>
+  <div class="section" id="eshndkCards"></div>
+</div>
+
+<!-- ═══ EMERGENCY ═══ -->
+<div class="emergency-bar">
+  <h3>🆘 במצוקה?</h3>
+  <p>ער"ן — סיוע רגשי ראשוני | נט"ל — קו חירום נפשי | מוקד חוסן ארצי</p>
+  <a href="tel:1201">📞 ער"ן 1201</a>
+  <a href="tel:*6838">📞 נט"ל *6838</a>
+  <a href="tel:*5486">📞 חוסן *5486</a>
+</div>
+
+<footer class="footer">
+  <p>כלי תומך — אינו מהווה תחליף לטיפול מקצועי<br>מבוסס על מודלים: מעש"ה, עש"ן ד"ק, גש"ר מאח"ד</p>
+  <div class="cr">הקואליציה הישראלית לטראומה (ITC)</div>
+</footer>
+</div>
+
+<div id="pageBottom" style="height:30px"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   PHASES DATA (6 dimensions × 3 phases)
+   ═══════════════════════════════════════════ */
+var PHASES={
+before:{badge:"badge-warn",badgeText:"⏰ לפני האזעקה",title:"מתכוננים ביחד",sub:"הכנה מראש מפחיתה חרדה ומגבירה שליטה",dims:[
+{id:"b1",icon:"🏃",name:"גופני",sub:"הכנת הגוף והמרחב",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["הכינו ילקוט ממ\"ד: מים, חטיפים, שמיכות, פנס, מטען","תרגלו נשימות 4-4-4 כמשפחה","וודאו שהמרחב מאוורר, מואר ונוח","הכינו בקבוקי מים — לשימוש אחרי האזעקה, לא בזמנה"],quote:"גוף שמכיר את המרחב — מגיב טוב יותר ברגע האמת"},
+{id:"b2",icon:"🧠",name:"מחשבתי",sub:"ארגון מידע וציפיות",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["הסבירו לילדים: 'נשמע צפירה, ניכנס לממ\"ד, נחכה ביחד'","חלקו תפקידים: מי סוגר חלון, מי עוזר לקטנים","הכינו רשימת טלפונים מודפסת","שאלו כל אחד: 'מה עוזר לך כשמפחיד?' (גש\"ר מאח\"ד)"],quote:"כשהמוח יודע מה צפוי — הוא פחות נלחץ"},
+{id:"b3",icon:"💛",name:"רגשי",sub:"הכרה ונורמליזציה",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["'מותר לפחד — מה שחשוב זה שאנחנו ביחד'","הכינו 'חפץ מרגיע' לכל ילד: בובה, שמיכה","דברו על רגשות שאפשריים: פחד, כעס, עצב — והכל בסדר","הורים: שימו לב לרגש שלכם — אי אפשר להרגיע מתוך סערה"],quote:"רגש שמקבל מקום — נרגע",warnText:"אל תגידו 'אין ממה לפחד'. ילדים מרגישים כשהמילים לא תואמות"},
+{id:"b4",icon:"🎯",name:"התנהגותי",sub:"שגרות ותפקידים",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["קבעו שגרת כניסה: נעליים, ילקוט, נכנסים, סוגרים","תנו לכל ילד תפקיד: 'אתה אחראי על הפנס'","הכינו משחק שקט לממ\"ד: קלפים, ציור, ספר","תרגלו ככמשחק: 'בואו נראה כמה מהר כולנו בפנים!'"],quote:"תפקיד נותן שליטה. שליטה מפחיתה חרדה"},
+{id:"b5",icon:"👨‍👩‍👧‍👦",name:"חברתי",sub:"חיבור משפחתי וקהילתי",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["דברו עם שכנים — מי צריך עזרה? מי לבד?","סכמו עם משפחה: 'אם אנחנו לא בבית — הילדים באים אליכם'","קבוצת וואטסאפ שכנים — לעדכונים ותמיכה"],quote:"קהילה חזקה מתחילה בשיחה עם השכן"},
+{id:"b6",icon:"🏠",name:"סביבתי",sub:"הכנת המרחב המוגן",color:"var(--calm)",bg:"rgba(107,127,160,0.06)",tips:["ודאו שדלת הממ\"ד נסגרת ונפתחת כראוי","תאורה חלופית: פנס, נרות LED (לא אש!)","שמרו על ניקיון — ממ\"ד עמוס מגביר חרדה","הוסיפו רכות: שמיכות, כריות, ציורי הילדים על הקיר"],quote:"מרחב מסודר = מרחב נפשי מסודר"}
+]},
+during:{badge:"badge-danger",badgeText:"🚨 בזמן האזעקה",title:"נושמים, נוכחים, ביחד",sub:"הדקות בממ\"ד — כאן הפרוטוקול הכי חשוב",dims:[
+{id:"d1",icon:"🫁",name:"גופני",sub:"הרגעת הגוף",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["כוונו לנשימה: שאיפה 4, עצירה 4, נשיפה 6","כווצו אגרופים חזק — ושחררו. 3 פעמים","לחיצת ידיים קצבית: לוחצים ומרפים","ספירה לאחור מ-10 עם כל נשיפה"],quote:"עצור. שרירים. נשימה. דיבור פנימי. קדימה — עש\"ן ד\"ק",warnText:"לא לתת מים מיד — בליעה בעוררות סימפתטית עלולה לגרום לתגובה גופנית שלילית. גם לא חיבוק יזום — שאלו קודם"},
+{id:"d2",icon:"🧠",name:"מחשבתי",sub:"שאלות מחייבות מחשבה",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["שאלות עובדתיות: 'כמה אנחנו?', 'מה השעה?'","ספרו ביחד דברים: 'כמה צבעים בחדר?'","חידות: 'מה הולך על 4 בבוקר, על 2 בצהריים?'","הסבירו: 'אנחנו במקום הכי בטוח. נחכה יחד'"],quote:"שאלות עובדתיות מפעילות את 'המח החושב' ומוציאות מקפאון רגשי",doText:"שאלות סגורות ופשוטות — לא 'מה את/ה מרגיש?'"},
+{id:"d3",icon:"💛",name:"רגשי",sub:"נוכחות ולגיטימציה",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["'אני כאן איתכם, לא הולך לשום מקום'","'גם אני מרגיש/ה את הלב דופק. זה בסדר'","תנו ביטוי: 'מי רוצה לצייר מה שהוא מרגיש?'","לגיטימציה: 'כל תגובה עכשיו היא נורמלית'"],quote:"נוכחות רגשית, לא פתרון — זה מה שצריך ברגע האזעקה",warnText:"אל תכפו ישיבה — גוף בעוררות צריך תחושת שליטה. תנו לבחור"},
+{id:"d4",icon:"🎯",name:"התנהגותי",sub:"פעולות קונקרטיות",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["משימות: 'אתה סופר עד 60', 'את מחזיקה הפנס'","'אני חושב על... מתחיל באות מ'","ציור, קלפים, חידות — מוכנים מראש","שירה שקטה או מנגינה מוכרת"],quote:"פעולה קונקרטית = שליטה = הפחתת חרדה",doText:"קפואים: ספירה בקול, הליכה. סוערים: כדור גומי, כרית. בוכים: נדנוד, שיר"},
+{id:"d5",icon:"👨‍👩‍👧‍👦",name:"חברתי",sub:"חיבור ותמיכה",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["שבו קרוב — מגע רק ברשות: 'רוצה חיבוק?'","כל אחד אומר מילה על מה שמרגיש","'מעגל כוח': דבר אחד שמודים עליו","שלחו הודעה: 'אנחנו בממ\"ד, אוהבים'"],quote:"בממ\"ד אנחנו לא רק מוגנים — אנחנו מחוברים"},
+{id:"d6",icon:"🏠",name:"סביבתי",sub:"ניהול המרחב",color:"var(--calm)",bg:"rgba(107,127,160,0.06)",tips:["אור רך — לא חושך מלא, לא חזק מדי","אוזניות מבטלות רעש לילדים רגישים","מאוורר או שמיכה לפי טמפרטורה","שמן לבנדר על מטפחת — ריח מוכר מרגיע"],quote:"סביבה מסודרת = פחות גירויים = יותר רוגע",warnText:"הימנעו מחדשות ברקע — מדיה מעצימה חרדה, במיוחד בילדים"}
+]},
+after:{badge:"badge-safe",badgeText:"🌤️ אחרי האזעקה",title:"יוצאים, נושמים, חוזרים",sub:"הרגעים שאחרי — כאן מתחיל העיבוד",dims:[
+{id:"a1",icon:"🏃",name:"גופני",sub:"שחרור והרגעה",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["צאו החוצה — אוויר, מרחב. הגוף צריך לדעת שנגמר","תנועה: הליכה, קפיצות, ריצה קלה","מים — עכשיו כן! שתייה, רחיצת פנים","עיגון גופני: 'נלחוץ ידיים חזק — 1, 2, 3!'"],quote:"הגוף שלך עבד קשה — עכשיו הוא יכול לנוח"},
+{id:"a2",icon:"🧠",name:"מחשבתי",sub:"הבניית רצף",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["'היתה אזעקה, נכנסנו, היינו ביחד, עכשיו נגמר'","'האירוע הסתיים ואינו קיים עוד'","'מה הדבר הראשון שנעשה עכשיו?' — מחזיר שליטה"],quote:"סיפור ברור על מה שקרה עוזר למוח לארגן"},
+{id:"a3",icon:"💛",name:"רגשי",sub:"עיבוד והכלה",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["'איך אתם מרגישים? כל תשובה בסדר'","'אני רואה שזה היה מפחיד. זה טבעי'","ציור 'מה היה בממ\"ד' — ביטוי לא מילולי","הורים: גם אתם צריכים לדבר על מה שעברתם"],quote:"לא צריך 'לתקן' — רק לתת מקום בטוח",warnText:"אל תכריחו לדבר. 'אני כאן כשתרצה' — מספיק"},
+{id:"a4",icon:"🎯",name:"התנהגותי",sub:"חזרה לשגרה",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["ארוחה, משחק, סדר יום — שגרה הכי מהר","'מה עכשיו?' — שאלה שמחזירה שליטה","סדרו את הממ\"ד יחד — פעולה משותפת","'עוד אזעקה שעברנו' — בונה מסוגלות"],quote:"שגרה היא העוגן הכי חזק אחרי סערה"},
+{id:"a5",icon:"👨‍👩‍👧‍👦",name:"חברתי",sub:"שיתוף וקהילה",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["בדקו עם שכנים: 'הכל בסדר אצלכם?'","שיחת טלפון לסבא/סבתא — טובה לכולם","ילדים: 'רוצה לספר לחבר מה עשינו?'"],quote:"בשעת חירום מגלים כמה צריכים אחד את השני"},
+{id:"a6",icon:"🏠",name:"סביבתי",sub:"סידור וחזרה",color:"var(--calm)",bg:"rgba(107,127,160,0.06)",tips:["פתחו חלונות — אוויר צח מסמל 'נגמר'","סדרו את הממ\"ד לפעם הבאה","צאו לחצר/למרפסת — שינוי סביבה מסייע"],quote:"סידור המרחב = סידור הנפש"}
+]}
+};
+
+/* ═══════════════════════════════════════════
+   PFA DATA — מעש"ה adults + children
+   ═══════════════════════════════════════════ */
+var PFA={
+adults:{badge:"badge-safe",badgeText:"🤝 סיוע נפשי ראשוני — מבוגרים",title:"מודל מעש\"ה למבוגרים",sub:"מחויבות → עידוד לפעילות → שאלות מחייבות מחשבה → הבניית רצף",dims:[
+{id:"pa1",icon:"🤝",name:"מ — מחויבות",sub:"אני כאן איתך — יצירת קשר ותחושת ביטחון",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["הצטרף/י למצב האדם: ישיבה, עמידה, הליכה — תתאם/י אליו","הזדהה, אמור מה שמך, שאל מה שמו","אמור: 'אני כאן איתך ואינני הולך לשום מקום'","היה/י בגובה העיניים, קשר עין, שפת גוף רגועה"],quote:"מחויבות = חיבור אנושי. האדם לא לבד",warnText:"לא לחבק — מגע יזום מעצים עוררות סימפתטית. לא להושיב — הגוף צריך שליטה. לא לתת מים מיד — בליעה בעוררות עלולה לגרום לתגובה גופנית שלילית"},
+{id:"pa2",icon:"🏃",name:"ע — עידוד לפעילות",sub:"פעילות יעילה מול האיום — לא קפאון",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["אם מגיב — עודד לפעילות יעילה: 'בוא נלך יחד'","אם לא מגיב — לחיצות ידיים בקצב קבוע, סייע לקום בהדרגה","אם סוער — לך אחריו, תן כיוון ומשימה פשוטה","אפשר לבחור מבין 2-3 אפשרויות פשוטות"],quote:"פעילות יעילה מול האיום = פרשנות חיובית יותר"},
+{id:"pa3",icon:"❓",name:"ש — שאלות מחייבות מחשבה",sub:"הפעלת חשיבה — מחזירה שליטה",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["שאלות סגורות: 'בן כמה אתה?', 'כמה זמן אתה כאן?'","שאלות בחירה: 'אפשר ללכת או לשבת — מה אתה מעדיף?'","שאלות עובדתיות על האירוע: 'כמה אנשים היו?'","לא שאלות רגשיות פתוחות — הן מציפות"],quote:"התקשורת עם הנפגע באמצעות הערוץ השכלי, לא הרגשי"},
+{id:"pa4",icon:"📋",name:"ה — הבניית רצף האירוע",sub:"סיפור ברור — עבר, הווה, עתיד",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["הסבר על פי רצף: 'מה קרה, מה קורה עכשיו, מה צפוי'","הדגש שהאירוע הסתיים ואינו קיים עוד","'עכשיו אנחנו כאן, ואת/ה בטוח/ה'","חבר לאדם מוכר: הורה, קרוב, מבוגר אהוב"],quote:"הבנה שהאירוע המאיים הסתיים — מחזירה תפקוד"}
+]},
+kids:{badge:"badge-safe",badgeText:"🧒 סיוע נפשי ראשוני — ילדים",title:"מודל מעש\"ה לילדים",sub:"פרוטוקול מותאם גיל — תנועה לפני מילים, משחק לפני שיח",dims:[
+{id:"pk1",icon:"🤝",name:"מ — מחויבות: אני כאן איתך",sub:"יצירת קשר ובטחון — בגובה העיניים",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["התקרב/י לגובה הילד — כרע/י, שב/י על הרצפה","מגע עדין ברשות בלבד: יד על כתף, יד ביד","השתמש/י בשם הפרטי בנימה רגועה ובטוחה","דבר/י לאט, ברור, במשפטים קצרים","הראה/י בשפת הגוף שאת/ה רגוע/ה: נשימה, יציבות, מבט"],quote:"'שמי ___, אני כאן איתך ולא הולך לשום מקום'",doText:"<strong>גיל 3–6:</strong> שב/י על הרצפה לידו/ה, גע/י בעדינות, היה/י בשקט<br><strong>גיל 7–18:</strong> 'שמי ___, אני כאן איתך'"},
+{id:"pk2",icon:"🏃",name:"ע — עידוד תנועה ועשייה",sub:"הפעלה גופנית — הכלי העיקרי עם ילדים",color:"var(--sky)",bg:"rgba(74,144,196,0.08)",tips:["זהה/י קפאון: מבט ריק, גוף קשיח, חוסר תגובה, בכי שקט","התחל/י בתנועה קטנה לפני כל שיח מילולי","השתמש/י במשחק כ'כסות': כדור, ציור, בנייה","הצע/י עשייה קונקרטית שהילד/ה יכול/ה לבצע עכשיו","שלב/י נשימה בתנועה — טבעית, לא מאולצת"],quote:"'בוא/י נעמוד ונמתח — ידיים למעלה כמו ג'ירפה!'",doText:"<strong>קפואים:</strong> הליכה יחד, לחיצת ידיים, ספירה בקול<br><strong>סוערים:</strong> זריקת כדור, קפיצות, ריצה מבוקרת<br><strong>בוכים:</strong> נדנוד עדין, שיר עם תנועה<br><strong>עצובים:</strong> ציור משותף, בנייה, משחקי ידיים"},
+{id:"pk3",icon:"❓",name:"ש — שאלות: חשיבה, לא רגש",sub:"שאלות עובדתיות — מחזירות שליטה",color:"var(--navy)",bg:"rgba(27,58,92,0.06)",tips:["שאלות ספציפיות ופשוטות — לא 'מה את/ה מרגיש/ה?'","שאלות על גוף, מיקום, אנשים: 'איפה גר/ה?', 'כמה אחים?'","שאלות ספירה ומיון — מפעילות את 'המח החושב'","הימנע/י משאלות רגשיות פתוחות — הן מציפות","חכה/י בסבלנות, אל תמהר/י למשפט הבא"],quote:"'מה אכלת היום?', 'יש לך חבר/ה הכי טוב/ה?'",doText:"<strong>גיל 3–6:</strong> דמויות וצעצועים: 'הארנב — איפה הוא היה?', 'כמה גלגלים לרכב?'<br><strong>גיל 7–18:</strong> 'איפה היית כשזה קרה?', 'מה השמות של האחים שלך?'"},
+{id:"pk4",icon:"📋",name:"ה — הבניית האירוע: סיפור, כוחות, המשך",sub:"נרטיב חיובי של עשייה ומסוגלות",color:"var(--warn)",bg:"rgba(212,145,90,0.08)",tips:["בנה/י סיפור ברור: מה קרה — בלשון פעילה, לא פסיבית","הדגש/י מה הילד/ה עשה — 'הצלחת לשמור על עצמך!'","הכנס/י 'מה עכשיו' — תחושת שליטה על ההמשך","עגן/י בגוף: 'עכשיו הגוף שלך יודע שזה נגמר'","חבר/י לאדם מוכר: 'בוא/י נתקשר לאמא — הם מחכים'"],quote:"'היה פה [מה שקרה]. עכשיו אנחנו כאן ואת/ה בטוח/ה'",doText:"<strong>סיום עם עיגון גופני תמיד:</strong><br>'נלחוץ ידיים חזק — 1, 2, 3! יאללה!'<br>'קח/י נשימה גדולה — ושחרר/י. יפה.'<br>'עכשיו הגוף שלך יודע שגמרנו ושאת/ה בסדר'"},
+{id:"pk5",icon:"⚠️",name:"עקרונות חשובים — מה לא לעשות",sub:"טעויות נפוצות וחלופות נכונות",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["❌ 'אל תבכה, הכל בסדר' — אל תבטל/י רגשות","❌ 'תרגע/י!' — לא עוזר לילד/ה שלא בשליטה","❌ שאלות 'מדוע' — מציפות ולא מועילות","❌ לספר מה קרה בפרוטרוט — הצפה","❌ להשאיר ילד/ה לבד עם הרגשות","❌ לשקר — 'הכל בסדר' כשלא בסדר"],quote:"נוכחות רגשית, לא פתרונות. כנות בגובה הילד/ה",doText:"✅ 'אני רואה שזה קשה לך' — תיקוף<br>✅ 'בוא/י נזיז את הגוף' — הפניה לתנועה<br>✅ שאלות עובדתיות קצרות<br>✅ סיפור פשוט על מה שקרה<br>✅ נוכחות שקטה ורגועה"}
+]}
+};
+
+/* ═══════════════════════════════════════════
+   עש"ן ד"ק DATA — 5 stages with animations
+   ═══════════════════════════════════════════ */
+var ESHNDK_STEPS=[
+{icon:"✋",name:"עצור",label:"עצור",color:"#B85A6B",bgAnim:"rgba(184,90,107,0.2)",borderAnim:"rgba(184,90,107,0.4)",
+ anim:"none",animName:"",
+ desc:"אני לוקח פסק זמן. שם מעצור למחשבות. פקודה לעצמי: ״עצור!״",
+ instruction:"עצמו עיניים לרגע. אמרו בלב: עצור! הכל קופא לשנייה.",
+ duration:5},
+{icon:"💪",name:"שרירים",label:"שרירים",color:"#D4915A",bgAnim:"rgba(212,145,90,0.2)",borderAnim:"rgba(212,145,90,0.4)",
+ anim:"squeeze 1.5s ease-in-out infinite",animName:"squeeze",
+ desc:"מעביר את המיקוד לגוף. כווצו אגרופים חזק — ושחררו!",
+ instruction:"כווצו אגרופים חזק... 3, 2, 1 — שחררו! שוב: כווצו... ושחררו!",
+ duration:10},
+{icon:"🫁",name:"נשימה",label:"נשימה",color:"#4A90C4",bgAnim:"rgba(74,144,196,0.2)",borderAnim:"rgba(74,144,196,0.4)",
+ anim:"expand 4s ease-in-out infinite",animName:"expand",
+ desc:"נשימה עמוקה אחת, נשיפה איטית. ואחריה עוד 2-3 נשימות איטיות.",
+ instruction:"שאיפה עמוקה... 4, 3, 2, 1. נשיפה איטית... 6, 5, 4, 3, 2, 1.",
+ duration:18},
+{icon:"💬",name:"דיבור פנימי",label:"דיבור פנימי",color:"#7B68AE",bgAnim:"rgba(123,104,174,0.2)",borderAnim:"rgba(123,104,174,0.4)",
+ anim:"glow 2s ease-in-out infinite",animName:"glow",
+ desc:"אומר/ת לעצמי משפט מפתח: ״אני יכול/ה להירגע ולהגיב נכון עכשיו״",
+ instruction:"אמרו בלב: ״אני פועל/ת נכון. אולי זה הזמן הכי טוב לשחרר ולא להחזיק.״",
+ duration:8},
+{icon:"🚶",name:"קדימה",label:"קדימה",color:"#3A8F6B",bgAnim:"rgba(58,143,107,0.2)",borderAnim:"rgba(58,143,107,0.4)",
+ anim:"walk 1.5s ease-in-out infinite",animName:"walk",
+ desc:"עכשיו אני יכול/ה לנוע קדימה ולטפל במה שצריך.",
+ instruction:"פתחו עיניים. קחו צעד אחד קדימה — פיזי או מנטלי. אתם מוכנים.",
+ duration:5}
+];
+
+var ESHNDK_CARDS=[
+{icon:"✋",name:"עצור — פסק זמן",sub:"עוצרים את האוטומט",color:"var(--rose)",bg:"rgba(184,90,107,0.06)",tips:["לוקחים פסק זמן","שמים מעצור למחשבות הרצות","נותנים לעצמנו פקודה: 'עצור!'","לא מגיבים מתוך אוטומט — עוצרים רגע"]},
+{icon:"💪",name:"שרירים — שחרור גופני",sub:"כיווץ ושחרור מכוון",color:"var(--warn)",bg:"rgba(212,145,90,0.06)",tips:["מעבירים את המיקוד לגוף","כווצו אגרופים חזק (או כל קבוצת שרירים)","ואחר כך — שחררו אותם","חזרו 2-3 פעמים. הרגישו את ההבדל"]},
+{icon:"🫁",name:"נשימה — האטה",sub:"נשימה עמוקה ואיטית",color:"var(--sky)",bg:"rgba(74,144,196,0.06)",tips:["נשימה אחת עמוקה","משחררים את האוויר באיטיות","ואחריה 2-3 נשימות איטיות נוספות","המטרה: להאט את קצב הלב"]},
+{icon:"💬",name:"דיבור פנימי — משפט מפתח",sub:"מה אני אומר/ת לעצמי",color:"var(--purple)",bg:"rgba(123,104,174,0.06)",tips:["משתמשים בדיבור פנימי","אומרים משפט מפתח מוכן מראש","לדוגמה: 'אני יכול/ה להירגע ולהגיב נכון'","או: 'אולי זה הזמן הכי טוב לשחרר ולא להחזיק'"]},
+{icon:"🚶",name:"קדימה — חזרה לפעולה",sub:"עכשיו אני מוכן/ה לנוע",color:"var(--safe)",bg:"rgba(58,143,107,0.06)",tips:["עכשיו אני יכול/ה לנוע קדימה","חוזרים לטפל במה שצריך","או — מניחים לנושא וחוזרים אליו בהמשך","הגוף רגוע, המוח בהיר, אפשר לפעול"]}
+];
+
+/* ═══════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════ */
+var mainTab="phases", currentPhase="before", pfaMode="adults";
+var eshTimer=null, eshRunning=false, eshStep=-1, eshCycles=0;
+
+/* ═══════════════════════════════════════════
+   MAIN TABS
+   ═══════════════════════════════════════════ */
+function setMainTab(tab,btn){
+  mainTab=tab;
+  document.querySelectorAll('.m-tab').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('phasesSection').style.display=tab==='phases'?'block':'none';
+  document.getElementById('pfaSection').style.display=tab==='pfa'?'block':'none';
+  document.getElementById('eshndkSection').style.display=tab==='eshndk'?'block':'none';
+  if(tab==='phases') renderPhase();
+  if(tab==='pfa') renderPfa();
+  if(tab==='eshndk') renderEshndkCards();
+}
+
+/* ═══ PHASES ═══ */
+renderPhase();
+function setPhase(p,btn){currentPhase=p;document.querySelectorAll('.ph-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');renderPhase()}
+
+function renderPhase(){
+  var d=PHASES[currentPhase];var html='<div class="sec-head"><span class="badge '+d.badge+'">'+d.badgeText+'</span><h2>'+d.title+'</h2><p>'+d.sub+'</p></div>';
+  d.dims.forEach(function(dim,i){html+=buildCard(dim,i)});
+  document.getElementById('phaseContent').innerHTML=html;
+}
+
+/* ═══ PFA ═══ */
+function setPfa(mode,btn){pfaMode=mode;document.querySelectorAll('.pfa-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');renderPfa()}
+
+function renderPfa(){
+  var d=PFA[pfaMode];var html='<div class="sec-head"><span class="badge '+d.badge+'">'+d.badgeText+'</span><h2>'+d.title+'</h2><p>'+d.sub+'</p></div>';
+  d.dims.forEach(function(dim,i){html+=buildCard(dim,i)});
+  document.getElementById('pfaContent').innerHTML=html;
+}
+
+/* ═══ CARD BUILDER ═══ */
+function buildCard(dim,i){
+  var h='<div class="dim-card" style="animation:slideUp 0.35s ease '+(i*0.06)+'s both" onclick="toggleDim(this)">';
+  h+='<div class="accent" style="background:'+dim.color+'"></div>';
+  h+='<div class="dim-top"><div class="dim-icon" style="background:'+dim.bg+'">'+dim.icon+'</div>';
+  h+='<div class="dim-info"><div class="dim-name">'+dim.name+'</div><div class="dim-sub">'+dim.sub+'</div></div></div>';
+  h+='<div class="dim-body"><ol class="tip-list">';
+  dim.tips.forEach(function(t,j){h+='<li><span class="tip-num" style="background:'+dim.color+'">'+(j+1)+'</span><span>'+t+'</span></li>'});
+  h+='</ol>';
+  if(dim.quote) h+='<div class="dim-quote">'+dim.quote+'</div>';
+  if(dim.warnText) h+='<div class="warn-box">❌ '+dim.warnText+'</div>';
+  if(dim.doText) h+='<div class="do-box">✅ '+dim.doText+'</div>';
+  h+='</div></div>';
+  return h;
+}
+
+function toggleDim(card){var w=card.classList.contains('open');document.querySelectorAll('.dim-card.open').forEach(function(c){c.classList.remove('open')});if(!w){card.classList.add('open');setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'nearest'})},120)}}
+
+/* ═══ עש"ן ד"ק INTERACTIVE ═══ */
+function renderEshndkCards(){
+  var html='<div class="sec-head"><span class="badge badge-purple">📖 הסבר השלבים</span><h2>5 שלבי עש\"ן ד\"ק</h2><p>כל שלב מפורט — לקריאה ולתרגול</p></div>';
+  ESHNDK_CARDS.forEach(function(c,i){html+=buildCard(c,i)});
+  document.getElementById('eshndkCards').innerHTML=html;
+}
+
+function startEshndk(){
+  if(eshRunning){stopEshndk();return}
+  eshRunning=true;eshStep=-1;eshCycles=0;
+  document.getElementById('eshBtn').textContent='עצור תרגול ⏹';
+  nextEshStep();
+}
+function stopEshndk(){
+  eshRunning=false;clearTimeout(eshTimer);eshStep=-1;
+  document.getElementById('eshBtn').textContent='התחל תרגול ▶️';
+  document.querySelectorAll('.eshndk-step').forEach(function(s){s.classList.remove('active','done')});
+  var anim=document.getElementById('eshAnim');
+  anim.style.animation='none';anim.style.background='rgba(200,191,216,0.1)';anim.style.border='2px solid rgba(200,191,216,0.2)';
+  anim.textContent='▶️';
+  document.getElementById('eshLabel').textContent='לחצו להתחלה';
+  document.getElementById('eshDesc').textContent='';
+  document.getElementById('eshCounter').textContent='';
+}
+
+function nextEshStep(){
+  if(!eshRunning)return;
+  eshStep++;
+  if(eshStep>=ESHNDK_STEPS.length){eshCycles++;document.getElementById('eshCounter').textContent='מחזורים: '+eshCycles;eshStep=0}
+  var s=ESHNDK_STEPS[eshStep];
+  // Update step indicators
+  document.querySelectorAll('.eshndk-step').forEach(function(el,idx){
+    el.classList.remove('active','done');
+    if(idx<eshStep)el.classList.add('done');
+    if(idx===eshStep)el.classList.add('active');
+  });
+  // Update display
+  var anim=document.getElementById('eshAnim');
+  anim.textContent=s.icon;
+  anim.style.background=s.bgAnim;
+  anim.style.border='2px solid '+s.borderAnim;
+  anim.style.animation=s.anim||'none';
+  document.getElementById('eshLabel').textContent=s.label;
+  document.getElementById('eshDesc').textContent=s.instruction;
+  // Auto advance
+  eshTimer=setTimeout(nextEshStep,s.duration*1000);
+}
+
+function goStep(idx){
+  if(!eshRunning){startEshndk();return}
+  clearTimeout(eshTimer);
+  eshStep=idx-1;
+  nextEshStep();
+}
+
+/* ═══ UTILS ═══ */
+function shareApp(){
+  var t='🛡️ בממ"ד ביחד — פרוטוקול אזעקה למשפחה\nסיוע נפשי ראשוני + ויסות עצמי + הנחיות לממ"ד';
+  if(navigator.share){navigator.share({title:'בממ"ד ביחד',text:t}).catch(function(){})}
+  else{copyTxt(t);toast('📋 הועתק!')}
+}
+function saveToPhone(){
+  var t='🛡️ בממ"ד ביחד — פרוטוקול אזעקה למשפחה\n\n';
+  ['before','during','after'].forEach(function(p){var d=PHASES[p];t+='\n'+d.badgeText+'\n';d.dims.forEach(function(dim){t+=dim.icon+' '+dim.name+': ';dim.tips.forEach(function(tip,i){t+=(i+1)+'. '+tip+' '});t+='\n'})});
+  t+='\n🤝 סיוע נפשי ראשוני — מעש"ה\n';
+  PFA.adults.dims.forEach(function(d){t+=d.icon+' '+d.name+'\n'});
+  t+='\n🧒 מעש"ה לילדים\n';
+  PFA.kids.dims.forEach(function(d){t+=d.icon+' '+d.name+'\n'});
+  t+='\n🫁 עש"ן ד"ק: עצור → שרירים → נשימה → דיבור פנימי → קדימה\n';
+  t+='\n———\nער"ן 1201 | נט"ל *6838 | חוסן *5486\nITC — הקואליציה הישראלית לטראומה';
+  if(navigator.share){navigator.share({title:'בממ"ד ביחד',text:t}).catch(function(){dlFile(t)})}else{dlFile(t)}
+}
+function dlFile(t){var b=new Blob(['\uFEFF'+t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='פרוטוקול_ממד.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);toast('📲 נשמר!')}
+function copyTxt(t){if(navigator.clipboard){navigator.clipboard.writeText(t)}else{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}}
+function scrollEnd(){document.getElementById('pageBottom').scrollIntoView({behavior:'smooth'})}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
+document.addEventListener('touchstart',function(){},{passive:true});
+(function(){function r(){try{window.parent.postMessage({type:'iframeResize',height:document.body.scrollHeight},'*')}catch(e){}}r();setInterval(r,2000)})();
+</script>
+</body>
+</html>
